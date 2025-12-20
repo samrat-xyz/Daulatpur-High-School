@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Book with DHS Integrated -->
+  <path d="M25,20 L75,20 Q80,25 80,30 L80,70 Q80,75 75,80 L25,80 Q20,75 20,70 L20,30 Q20,25 25,20 Z" 
+        fill="#16a34a" 
+        stroke="#047857" 
+        stroke-width="2"/>
+  
+  <!-- Book Pages -->
+  <path d="M30,25 L70,25 Q74,28 74,32 L74,68 Q74,72 70,75 L30,75 Q26,72 26,68 L26,32 Q26,28 30,25 Z" 
+        fill="#ffffff"/>
+  
+  <!-- DHS Text on Book Cover -->
+  <text x="50" y="55" 
+        text-anchor="middle" 
+        fill="#16a34a" 
+        font-family="Arial, sans-serif" 
+        font-size="18" 
+        font-weight="bold">DHS</text>
+  
+  <!-- Book Spine -->
+  <rect x="25" y="20" width="6" height="60" fill="#065f46"/>
+</svg>

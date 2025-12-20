@@ -447,10 +447,10 @@ function Gallery() {
                         <span className="px-3 py-1 bg-green-600 text-white text-sm font-semibold rounded-full">
                           {selectedImage.category}
                         </span>
-                        <div className="flex items-center gap-2 text-gray-300">
+                        {/* <div className="flex items-center gap-2 text-gray-300">
                           <Calendar className="w-4 h-4" />
                           {new Date(selectedImage.date).toLocaleDateString()}
-                        </div>
+                        </div> */}
                       </div>
                     </div>
 

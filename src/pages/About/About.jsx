@@ -142,30 +142,14 @@ function About() {
                 <motion.div className="w-24 h-1 bg-green-500 mb-8" variants={textVariants} />
                 
                 <motion.p className="text-gray-700 text-lg md:text-xl leading-relaxed mb-8" variants={textVariants}>
-                  ৫০ বছরেরও বেশি সময় ধরে, কুমিল্লার হোমনায় দৌলতপুর উচ্চ বিদ্যালয় শিক্ষাগত উৎকর্ষতার ভিত্তিপ্রস্তর হয়ে দাঁড়িয়েছে। আমরা কেবল একাডেমিক কৃতিত্বই নয়, বরং সমগ্র শিক্ষার্থীর লালন-পালনে বিশ্বাস করি—সমালোচনামূলক চিন্তাবিদ, সহানুভূতিশীল নেতা এবং আজীবন শিক্ষার্থী গড়ে তোলা।
+                  ৫০ বছরেরও বেশি সময় ধরে,দৌলতপুর উচ্চ বিদ্যালয় শিক্ষাগত উৎকর্ষতার ভিত্তিপ্রস্তর হয়ে দাঁড়িয়েছে। আমরা কেবল একাডেমিক কৃতিত্বই নয়, বরং সমগ্র শিক্ষার্থীর লালন-পালনে বিশ্বাস করি—সমালোচনামূলক চিন্তাবিদ, সহানুভূতিশীল নেতা এবং আজীবন শিক্ষার্থী গড়ে তোলা।
                 </motion.p>
                 
                 <motion.p className="text-gray-700 text-lg md:text-xl leading-relaxed mb-8" variants={textVariants}>
                   আমাদের নিবেদিতপ্রাণ অনুষদ, অত্যাধুনিক সুযোগ-সুবিধা এবং উদ্ভাবনের প্রতি অঙ্গীকার এমন একটি পরিবেশ তৈরি করে যেখানে প্রতিটি শিক্ষার্থী উন্নতি করতে পারে এবং তাদের পূর্ণ সম্ভাবনায় পৌঁছাতে পারে।
                 </motion.p>
                 
-                <motion.div 
-                  className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-10"
-                  variants={textVariants}
-                >
-                  <div className="text-center">
-                    <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">50+</div>
-                    <div className="text-gray-600 font-medium">Years of Excellence</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">100+</div>
-                    <div className="text-gray-600 font-medium">Certified Teachers</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">2000+</div>
-                    <div className="text-gray-600 font-medium">Successful Alumni</div>
-                  </div>
-                </motion.div>
+               
               </div>
             </motion.div>
 
@@ -201,7 +185,7 @@ function About() {
                 />
                 
                 <motion.img
-                  src="https://i.ibb.co/7xTQBg4c/feb0a941-c282-4039-9abd-3a4082c2dc7d.jpg"
+                  src="https://i.ibb.co/dJ08JDVS/480359154-1176681827281585-6617999586303017166-n.jpg"
                   alt="Daulatpur High School Campus"
                   className="w-full h-auto rounded-3xl object-cover shadow-2xl"
                   whileHover={{ scale: 1.02 }}

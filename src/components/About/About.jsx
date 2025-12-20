@@ -58,57 +58,43 @@ function About() {
           className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16"
         >
           {/* Text Section */}
-          <motion.div 
-            className="lg:w-1/2"
-            variants={textVariants}
-          >
+          <motion.div className="lg:w-1/2" variants={textVariants}>
             <div className="mb-8">
               <span className="inline-block px-4 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold mb-4">
                 Established 1973
               </span>
-              <motion.h2 
+              <motion.h2
                 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
                 variants={textVariants}
               >
                 <span className="text-gray-900">About Our </span>
                 <span className="text-green-600">School</span>
               </motion.h2>
-              
-              <motion.div className="w-24 h-1 bg-green-500 mb-8" variants={textVariants} />
-              
-              <motion.p className="text-gray-700 text-lg md:text-xl leading-relaxed mb-8" variants={textVariants}>
-                ৫০ বছরেরও বেশি সময় ধরে, রিভারসাইড একাডেমি আমাদের সম্প্রদায়ের শিক্ষাগত উৎকর্ষতার ভিত্তিপ্রস্তর হয়ে দাঁড়িয়েছে। আমরা কেবল একাডেমিক কৃতিত্বকেই নয়, বরং সমগ্র শিক্ষার্থীকে লালন-পালনে বিশ্বাস করি - সমালোচনামূলক চিন্তাবিদ, সহানুভূতিশীল নেতা এবং আজীবন শিক্ষার্থী গড়ে তোলা।
-              </motion.p>
-              
-              <motion.p className="text-gray-700 text-lg md:text-xl leading-relaxed mb-8" variants={textVariants}>
-                আমাদের নিবেদিতপ্রাণ অনুষদ, অত্যাধুনিক সুযোগ-সুবিধা এবং উদ্ভাবনের প্রতি অঙ্গীকার এমন একটি পরিবেশ তৈরি করে যেখানে প্রতিটি শিক্ষার্থী উন্নতি করতে পারে এবং তাদের পূর্ণ সম্ভাবনায় পৌঁছাতে পারে।
-              </motion.p>
-              
-              <motion.div 
-                className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-10"
+
+              <motion.div
+                className="w-24 h-1 bg-green-500 mb-8"
+                variants={textVariants}
+              />
+
+              <motion.p
+                className="text-gray-700 text-lg md:text-xl leading-relaxed mb-8"
                 variants={textVariants}
               >
-                <div className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">50+</div>
-                  <div className="text-gray-600 font-medium">Years of Excellence</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">100+</div>
-                  <div className="text-gray-600 font-medium">Certified Teachers</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">2000+</div>
-                  <div className="text-gray-600 font-medium">Successful Alumni</div>
-                </div>
-              </motion.div>
+               ৫০ বছরেরও বেশি সময় ধরে, দৌলতপুর উচ্চ বিদ্যালয় শিক্ষাগত উৎকর্ষতার ভিত্তিপ্রস্তর হয়ে দাঁড়িয়েছে। আমরা কেবল একাডেমিক কৃতিত্বই নয়, বরং সমগ্র শিক্ষার্থীর লালন-পালনে বিশ্বাস করি—সমালোচনামূলক চিন্তাবিদ, সহানুভূতিশীল নেতা এবং আজীবন শিক্ষার্থী গড়ে তোলা।
+              </motion.p>
+
+              <motion.p
+                className="text-gray-700 text-lg md:text-xl leading-relaxed mb-8"
+                variants={textVariants}
+              >
+               আমাদের নিবেদিতপ্রাণ অনুষদ, অত্যাধুনিক সুযোগ-সুবিধা এবং উদ্ভাবনের প্রতি অঙ্গীকার এমন একটি পরিবেশ তৈরি করে যেখানে প্রতিটি শিক্ষার্থী উন্নতি করতে পারে এবং তাদের পূর্ণ সম্ভাবনায় পৌঁছাতে পারে।
+              </motion.p>
+              
             </div>
           </motion.div>
 
           {/* Image Section */}
-          <motion.div 
-            className="lg:w-1/2"
-            variants={imageVariants}
-          >
+          <motion.div className="lg:w-1/2" variants={imageVariants}>
             <div className="relative">
               <motion.div
                 className="absolute -top-4 -right-4 w-24 h-24 bg-green-300 rounded-full opacity-20 -z-10"
@@ -134,7 +120,7 @@ function About() {
                   ease: "easeInOut",
                 }}
               />
-              
+
               <motion.img
                 src="https://i.ibb.co/dJ08JDVS/480359154-1176681827281585-6617999586303017166-n.jpg"
                 alt="Students studying in library"
@@ -142,7 +128,7 @@ function About() {
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               />
-              
+
               {/* <motion.div
                 className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs"
                 initial={{ opacity: 0, y: 20 }}

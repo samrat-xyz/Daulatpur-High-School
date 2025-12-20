@@ -121,7 +121,9 @@ function Footer() {
 
             <div className="flex items-center gap-4">
               <p className="text-gray-500 text-sm text-center md:text-left">
-                Website by <span className="text-green-300">Md Samrat</span>{" "}
+                Website by <span className="text-green-300"><a
+                target="_blank"
+                href="https://www.facebook.com/mohammad.samrat0">Mohammad Samrat</a></span>{" "}
                 (SSC 2023) • Proud Alumni
               </p>
             </div>

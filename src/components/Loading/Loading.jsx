@@ -50,16 +50,7 @@ function Loading() {
           </div>
         </div>
 
-        {/* Loading Text */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-6"
-        >
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Loading</h2>
-          <p className="text-gray-600">Please wait while we prepare everything</p>
-        </motion.div>
+       
 
         {/* Animated Dots */}
         <div className="flex justify-center gap-2 mb-8">
@@ -93,7 +84,7 @@ function Loading() {
         >
           <div className="text-gray-500 text-sm">
             <p>Daulatpur High School</p>
-            <p className="text-xs mt-1">Loading your content...</p>
+         
           </div>
         </motion.div>
       </div>
