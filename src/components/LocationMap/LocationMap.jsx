@@ -10,8 +10,8 @@ function LocationMap() {
     address: "Daulatpur, Homna, Cumilla, Bangladesh",
     coordinates: "23.4241° N, 91.1611° E",
     googleMapsLink: "https://maps.google.com/?q=Daulatpur+High+School+Homna+Cumilla+Bangladesh",
-    phone: "+880 XXX-XXXXXXX",
-    email: "info@daulatpurhigh.edu.bd",
+    phone: "+880 1234-567890",
+    email: "daulatpurhighschool95@gmail.com",
     website: "www.daulatpurhigh.edu.bd",
     hours: "Sunday-Thursday: 9:00 AM - 4:00 PM"
   };

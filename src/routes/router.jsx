@@ -1,38 +1,40 @@
 import { createBrowserRouter } from "react-router";
 import RootLayout from "../layouts/RootLayout";
 import Home from "../home/Home";
-import Teachers from "../pages/Teachers/Teachers";
 import Contact from "../pages/Contact/Contact";
 import Gallery from "../pages/Gallery/Gallery";
 import About from "../pages/About/About";
 import Error404 from "../components/Error404/Error404";
+import TeachersUnderConstruction from "../components/TeachersUnderConstruction/TeachersUnderConstruction";
+import Teachers from "../pages/Teachers/Teachers";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    Component:RootLayout,
-    errorElement:<Error404></Error404>,
-    children:[
+    Component: RootLayout,
+    errorElement: <Error404></Error404>,
+    children: [
       {
-        index:true,
-        Component:Home
+        index: true,
+        Component: Home,
       },
       {
-        path:'/teachers',
-        Component:Teachers
+        path: "/teachers",
+        Component: Teachers,
       },
       {
-        path:'/about',
-        Component:About
+        path: "/about",
+        Component: About,
       },
       {
-        path:'/contact',
-        Component:Contact
+        path: "/contact",
+        Component: Contact,
       },
       {
-        path:'/gallery',
-        Component:Gallery
-      }
-    ]
+        path: "/gallery",
+        Component: Gallery,
+      },
+      
+    ],
   },
 ]);

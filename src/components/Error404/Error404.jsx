@@ -41,9 +41,7 @@ function Error404() {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3">
-              <div className="p-2 bg-white/20 rounded-lg">
-                <School className="w-6 h-6 text-white" />
-              </div>
+              
               <span className="text-white font-bold text-xl">Daulatpur High School</span>
             </Link>
           </div>

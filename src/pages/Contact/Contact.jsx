@@ -1,20 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   MapPin,
   Mail,
   Clock,
-  Globe,
   Navigation,
-  MessageCircle,
   Users,
   School,
-  Building,
-  BookOpen,
   Calendar,
+  CheckCircle
 } from "lucide-react";
 
 function Contact() {
+  const [isMapLoaded, setIsMapLoaded] = useState(false);
+
   const contactInfo = [
     {
       icon: <MapPin className="w-8 h-8" />,
@@ -24,10 +23,8 @@ function Contact() {
         "Daulatpur, Homna",
         "Cumilla, Bangladesh",
       ],
-     
+      description: "Located near Homna Bazaar",
       color: "from-blue-500 to-cyan-400",
-     
-      
     },
     {
       icon: <Mail className="w-8 h-8" />,
@@ -44,11 +41,10 @@ function Contact() {
         "9:00 AM - 4:00 PM",
         "Academic Year: January - December",
       ],
-      
+      description: "Closed on Friday, Saturday & Public Holidays",
       color: "from-purple-500 to-pink-400",
     },
   ];
-
 
   const schoolInfo = [
     {
@@ -57,13 +53,13 @@ function Contact() {
       description: "Over 50 years of educational excellence",
     },
     {
-      title: "Students Enrolled",
+      title: "Students",
       value: "2000+",
       description: "Active student population",
     },
     {
       title: "Teaching Staff",
-      value: "100+",
+      value: "20+",
       description: "Qualified and experienced educators",
     },
     {
@@ -165,20 +161,12 @@ function Contact() {
                     {info.description}
                   </p>
 
-                  {info.link && (
+                  {info.title === "Email Addresses" && (
                     <a
-                      href={info.link}
-                      target={
-                        info.link.startsWith("http") ? "_blank" : undefined
-                      }
-                      rel={
-                        info.link.startsWith("http")
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
+                      href="mailto:daulatpurhighschool95@gmail.com"
                       className="inline-flex items-center justify-center w-full py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                     >
-                      {info.linkText}
+                      Send Email
                     </a>
                   )}
                 </div>
@@ -186,7 +174,7 @@ function Contact() {
             ))}
           </div>
 
-          {/* Map Section */}
+          {/* Map Section - Updated with Google Maps Embed */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -203,37 +191,161 @@ function Contact() {
                     <h2 className="text-2xl font-bold text-gray-900">
                       Campus Location
                     </h2>
-                    <p className="text-gray-600">Find our school on the map</p>
+                    <p className="text-gray-600">Interactive map to locate our school</p>
                   </div>
                 </div>
               </div>
 
-              <div className="aspect-video bg-gradient-to-br from-green-50 to-blue-50 flex flex-col items-center justify-center p-8">
-                <div className="text-center mb-8">
-                  <MapPin className="w-20 h-20 text-green-500 mx-auto mb-6" />
-                  <h3 className="text-3xl font-bold text-gray-900 mb-2">
-                    Daulatpur High School
-                  </h3>
-                  <p className="text-gray-600 text-lg">
-                    Daulatpur, Homna, Cumilla
-                  </p>
-                  <p className="text-gray-500">Bangladesh</p>
-                </div>
+              <div className="relative">
+                {/* Loading Overlay */}
+                {!isMapLoaded && (
+                  <div className="absolute inset-0 bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center z-10">
+                    <div className="text-center">
+                      <div className="w-16 h-16 border-4 border-green-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                      <p className="text-gray-600 font-medium">Loading map...</p>
+                    </div>
+                  </div>
+                )}
 
-                <a
-                  href="https://maps.google.com/?q=Daulatpur+High+School+Homna+Cumilla+Bangladesh"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-xl hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
-                >
-                  <Navigation className="w-5 h-5 mr-2" />
-                  View on Google Maps
-                </a>
+                {/* Google Maps Embed */}
+                <div className="relative h-96">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d232116.825905249!2d91.0853474!3d24.4768772!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3751f1a5b5f5b5b5%3A0x5b5b5b5b5b5b5b5b!2sHomna%2C%20Cumilla!5e0!3m2!1sen!2sbd!4v1641234567890!5m2!1sen!2sbd"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Daulatpur High School Location"
+                    onLoad={() => setIsMapLoaded(true)}
+                    className="absolute inset-0"
+                  ></iframe>
+                  
+                  {/* Map Overlay Info */}
+                  <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm rounded-2xl p-4 shadow-lg max-w-xs">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 bg-green-100 rounded-lg">
+                        <MapPin className="w-5 h-5 text-green-600" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-gray-900">Our Location</h4>
+                        <p className="text-sm text-gray-600 mt-1">Daulatpur, Homna, Cumilla, Bangladesh</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 border-t border-gray-200">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                  <div className="text-center sm:text-left">
+                    <h4 className="font-bold text-gray-900 mb-1">Get Directions</h4>
+                    <p className="text-gray-600 text-sm">Navigate to our campus easily</p>
+                  </div>
+                  <a
+                    href="https://maps.google.com/?q=Daulatpur+High+School+Homna+Cumilla+Bangladesh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center px-8 py-3 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
+                  >
+                    <Navigation className="w-5 h-5 mr-2" />
+                    Open in Google Maps
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>
 
-          
+          {/* FAQ Section */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="bg-gradient-to-br from-green-50 to-blue-50 rounded-3xl p-8 border border-green-100 mb-12"
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-3 bg-green-100 rounded-xl">
+                <Users className="w-6 h-6 text-green-600" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-gray-900">Frequently Asked Questions</h3>
+                <p className="text-gray-600">Common inquiries answered</p>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[
+                {
+                  q: "What are the admission requirements?",
+                  a: "Visit our administration office or contact via email for detailed requirements including academic records and documents."
+                },
+                {
+                  q: "What is the school fee structure?",
+                  a: "Complete fee structure is available at the administration office. Contact us via email for more information."
+                },
+                {
+                  q: "What are the school timings?",
+                  a: "School operates from 9:00 AM to 4:00 PM, Sunday through Thursday."
+                },
+                {
+                  q: "How can parents contact teachers?",
+                  a: "Parent-teacher meetings are scheduled regularly. You can also contact through email for appointments."
+                }
+              ].map((faq, index) => (
+                <div key={index} className="p-6 bg-white/70 rounded-2xl border border-gray-100">
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 bg-green-50 rounded-lg mt-1">
+                      <CheckCircle className="w-4 h-4 text-green-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900 mb-2">{faq.q}</h4>
+                      <p className="text-gray-600 text-sm">{faq.a}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Academic Calendar */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 border border-blue-100"
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-3 bg-blue-100 rounded-xl">
+                <Calendar className="w-6 h-6 text-blue-600" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-gray-900">Academic Calendar</h3>
+               
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                { event: "New Academic Year Starts", date: "January", color: "bg-green-100 text-green-700" },
+                { event: "Annual Sports Competition", date: "February-March", color: "bg-blue-100 text-blue-700" },
+                { event: "Mid-term Examinations", date: "June", color: "bg-purple-100 text-purple-700" },
+                { event: "Annual Cultural Program", date: "September", color: "bg-pink-100 text-pink-700" },
+                { event: "Final Examinations", date: "November", color: "bg-amber-100 text-amber-700" },
+                { event: "Winter Vacation", date: "December", color: "bg-cyan-100 text-cyan-700" }
+              ].map((item, index) => (
+                <div key={index} className="bg-white/70 rounded-xl p-4 border border-gray-100">
+                  <h4 className="font-bold text-gray-900 mb-2">{item.event}</h4>
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-600 text-sm">Schedule</span>
+                    <span className={`px-3 py-1 ${item.color} text-sm font-semibold rounded-full`}>
+                      {item.date}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
 
@@ -257,7 +369,7 @@ function Contact() {
                 <div className="text-lg font-bold text-gray-900 mb-1">
                   Email
                 </div>
-                <div className="text-gray-600">info@daulatpurhigh.edu.bd</div>
+                <div className="text-gray-600">daulatpurhighschool95@gmail.com</div>
               </div>
               <div className="text-center">
                 <div className="text-lg font-bold text-gray-900 mb-1">

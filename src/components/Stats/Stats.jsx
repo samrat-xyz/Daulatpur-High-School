@@ -20,14 +20,14 @@ function Stats() {
   const stats = [
     {
       icon: <Users className="w-10 h-10 md:w-12 md:h-12" />,
-      value: 4781,
-      label: "Students Enrolled",
+      value: 2000,
+      label: "Students ",
       delay: 0.1,
       color: "from-blue-500 to-cyan-400",
     },
     {
       icon: <UserCheck className="w-10 h-10 md:w-12 md:h-12" />,
-      value: 356,
+      value: 20,
       label: "Teachers",
       delay: 0.2,
       color: "from-emerald-500 to-green-400",
