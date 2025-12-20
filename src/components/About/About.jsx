@@ -136,7 +136,7 @@ function About() {
               />
               
               <motion.img
-                src="https://i.ibb.co/7xTQBg4c/feb0a941-c282-4039-9abd-3a4082c2dc7d.jpg"
+                src="https://i.ibb.co/dJ08JDVS/480359154-1176681827281585-6617999586303017166-n.jpg"
                 alt="Students studying in library"
                 className="w-full h-auto rounded-3xl object-cover shadow-2xl"
                 whileHover={{ scale: 1.02 }}

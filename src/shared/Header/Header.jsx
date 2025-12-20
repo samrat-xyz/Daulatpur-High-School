@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,6 +18,15 @@ function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // NavLink的active class函数
+  const getNavLinkClass = (isActive) => {
+    const baseClass = "font-semibold cursor-pointer transition-colors duration-300";
+    const activeClass = "text-green-600";
+    const inactiveClass = isScrolled ? "text-gray-700 hover:text-green-600" : "text-white hover:text-green-400";
+    
+    return `${baseClass} ${isActive ? activeClass : inactiveClass}`;
+  };
 
   return (
     <div className="relative w-full h-screen">
@@ -37,42 +46,57 @@ function Header() {
       >
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <p className={`font-bold text-2xl uppercase ${
+          <NavLink to="/" className={`font-bold text-2xl uppercase ${
             isScrolled ? "text-green-600" : "text-green-600"
           }`}>
             Daulatpur High School
-          </p>
+          </NavLink>
         </div>
 
         {/* Menu Links - Desktop */}
         <ul className="hidden md:flex items-center gap-6 uppercase">
-          <li className={`hover:text-green-600 font-semibold  cursor-pointer ${
-            isScrolled ? "text-gray-700" : "text-white"
-          }`}>
-            <Link to='/'>Home</Link>
+          <li>
+            <NavLink 
+              to="/" 
+              end
+              className={({ isActive }) => getNavLinkClass(isActive)}
+            >
+              Home
+            </NavLink>
           </li>
-          <li className={`hover:text-green-600 font-semibold cursor-pointer ${
-            isScrolled ? "text-gray-700" : "text-white"
-          }`}>
-            <Link to='/about'>About</Link>
+          <li>
+            <NavLink 
+              to="/about" 
+              className={({ isActive }) => getNavLinkClass(isActive)}
+            >
+              About
+            </NavLink>
           </li>
-          <li className={`hover:text-green-600 font-semibold cursor-pointer ${
-            isScrolled ? "text-gray-700" : "text-white"
-          }`}>
-            <Link to='/teachers'>Teachers</Link>
+          <li>
+            <NavLink 
+              to="/teachers" 
+              className={({ isActive }) => getNavLinkClass(isActive)}
+            >
+              Teachers
+            </NavLink>
           </li>
-          <li className={`hover:text-green-600 font-semibold cursor-pointer ${
-            isScrolled ? "text-gray-700" : "text-white"
-          }`}>
-            <Link to='/contact'>Contact</Link>
+          <li>
+            <NavLink 
+              to="/contact" 
+              className={({ isActive }) => getNavLinkClass(isActive)}
+            >
+              Contact
+            </NavLink>
           </li>
-          <li className={`hover:text-green-600 font-semibold cursor-pointer ${
-            isScrolled ? "text-gray-700" : "text-white"
-          }`}>
-            <Link to='/gallery'>Gallery</Link>
+          <li>
+            <NavLink 
+              to="/gallery" 
+              className={({ isActive }) => getNavLinkClass(isActive)}
+            >
+              Gallery
+            </NavLink>
           </li>
         </ul>
-
 
         {/* Hamburger - Mobile */}
         <div className="md:hidden flex items-center">
@@ -90,21 +114,72 @@ function Header() {
       {/* Mobile Menu */}
       {isOpen && (
         <div className="fixed top-20 left-0 w-full bg-white shadow-lg flex flex-col items-center gap-4 py-4 md:hidden transition-all duration-300 z-40">
-          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            <Link to='/'>Home</Link>
-          </li>
-          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            <Link to='/about'>About</Link>
-          </li>
-          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            <Link to='/teachers'>Teachers</Link>
-          </li>
-          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            <Link to='/contact'>Contact</Link>
-          </li>
-          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            <Link to='/gallery'>Gallery</Link>
-          </li>
+          <NavLink 
+            to="/" 
+            end
+            onClick={() => setIsOpen(false)}
+            className={({ isActive }) => 
+              `list-none py-2 px-4 rounded-lg transition-all duration-300 ${
+                isActive 
+                  ? 'bg-green-600 text-white font-bold' 
+                  : 'text-gray-800 hover:text-green-600 hover:bg-green-50'
+              }`
+            }
+          >
+            Home
+          </NavLink>
+          <NavLink 
+            to="/about" 
+            onClick={() => setIsOpen(false)}
+            className={({ isActive }) => 
+              `list-none py-2 px-4 rounded-lg transition-all duration-300 ${
+                isActive 
+                  ? 'bg-green-600 text-white font-bold' 
+                  : 'text-gray-800 hover:text-green-600 hover:bg-green-50'
+              }`
+            }
+          >
+            About
+          </NavLink>
+          <NavLink 
+            to="/teachers" 
+            onClick={() => setIsOpen(false)}
+            className={({ isActive }) => 
+              `list-none py-2 px-4 rounded-lg transition-all duration-300 ${
+                isActive 
+                  ? 'bg-green-600 text-white font-bold' 
+                  : 'text-gray-800 hover:text-green-600 hover:bg-green-50'
+              }`
+            }
+          >
+            Teachers
+          </NavLink>
+          <NavLink 
+            to="/contact" 
+            onClick={() => setIsOpen(false)}
+            className={({ isActive }) => 
+              `list-none py-2 px-4 rounded-lg transition-all duration-300 ${
+                isActive 
+                  ? 'bg-green-600 text-white font-bold' 
+                  : 'text-gray-800 hover:text-green-600 hover:bg-green-50'
+              }`
+            }
+          >
+            Contact
+          </NavLink>
+          <NavLink 
+            to="/gallery" 
+            onClick={() => setIsOpen(false)}
+            className={({ isActive }) => 
+              `list-none py-2 px-4 rounded-lg transition-all duration-300 ${
+                isActive 
+                  ? 'bg-green-600 text-white font-bold' 
+                  : 'text-gray-800 hover:text-green-600 hover:bg-green-50'
+              }`
+            }
+          >
+            Gallery
+          </NavLink>
         </div>
       )}
     </div>

@@ -55,6 +55,12 @@ function Gallery() {
       title:"বিদায় অনুষ্ঠান (Batch : 2023)",
       category: "Students",
     },
+    {
+      id: 14,
+      url: "https://i.ibb.co/dJ08JDVS/480359154-1176681827281585-6617999586303017166-n.jpg",
+      title:"Physical Training(PT)",
+      category: "Campus",
+    },
    
 
     {
@@ -96,6 +102,18 @@ function Gallery() {
       title: "বিজয় দিবস",
       category: "Events",
     },
+    {
+      id:15,
+      url:"https://i.ibb.co/C3dW76kS/Whats-App-Image-2025-12-20-at-6-23-28-PM.jpg",
+      title:"পহেলা বৈশাখ",
+      category:"Cultural"
+    },
+    {
+      id:16,
+      url:"https://i.ibb.co/nqmF7D5t/Whats-App-Image-2025-12-20-at-6-23-29-PM.jpg",
+      title:"পহেলা বৈশাখ",
+      category:"Cultural"
+    }
   ];
 
   const filteredImages =
