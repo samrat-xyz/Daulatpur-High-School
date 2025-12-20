@@ -91,21 +91,7 @@ function Error404() {
               It might have been moved, deleted, or perhaps never existed.
             </motion.p>
 
-            {/* Search Suggestion */}
-            <motion.div 
-              variants={itemVariants}
-              className="mb-12"
-            >
-              <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-6 border border-blue-100 max-w-md mx-auto">
-                <div className="flex items-center gap-3 mb-4">
-                  <Search className="w-5 h-5 text-blue-600" />
-                  <h3 className="font-bold text-gray-900">Search Suggestions</h3>
-                </div>
-                <p className="text-gray-600 text-sm">
-                  Try searching for what you're looking for, or check if there's a typo in the URL.
-                </p>
-              </div>
-            </motion.div>
+            
 
             {/* Action Buttons */}
             <motion.div 

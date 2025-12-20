@@ -89,21 +89,21 @@ function Header() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="fixed top-16 left-0 w-full bg-white shadow-lg flex flex-col items-center gap-4 py-4 md:hidden transition-all duration-300 z-40">
+        <div className="fixed top-20 left-0 w-full bg-white shadow-lg flex flex-col items-center gap-4 py-4 md:hidden transition-all duration-300 z-40">
           <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            Home
+            <Link to='/'>Home</Link>
           </li>
           <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            About
+            <Link to='/about'>About</Link>
           </li>
           <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            Teachers
+            <Link to='/teachers'>Teachers</Link>
           </li>
           <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            Contact
+            <Link to='/contact'>Contact</Link>
           </li>
           <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
-            Gallery
+            <Link to='/gallery'>Gallery</Link>
           </li>
         </div>
       )}

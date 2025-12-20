@@ -24,7 +24,7 @@ function Contact() {
         "Daulatpur, Homna",
         "Cumilla, Bangladesh",
       ],
-      description: "Located near Homna Bazaar",
+     
       color: "from-blue-500 to-cyan-400",
      
       
@@ -44,7 +44,7 @@ function Contact() {
         "9:00 AM - 4:00 PM",
         "Academic Year: January - December",
       ],
-      description: "Closed on Friday, Saturday & Public Holidays",
+      
       color: "from-purple-500 to-pink-400",
     },
   ];
