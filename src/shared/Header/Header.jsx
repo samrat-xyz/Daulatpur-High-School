@@ -1,70 +1,112 @@
-import React, { useState } from "react";
-import { Search, Menu, X } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { Link } from "react-router";
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <div className="relative w-full h-screen">
       {/* Banner Image */}
       <img
-        src="https://i.ibb.co/d00Jtngg/main-slider-1-2.jpg"
+        src="https://static.vecteezy.com/system/resources/previews/027/722/651/non_2x/illustration-school-lesson-teacher-in-class-with-students-stylized-banner-on-the-theme-of-education-back-to-school-generated-ai-photo.jpg"
         alt="Banner"
         className="w-full h-full object-cover"
       />
 
-      {/* Navigation */}
-      <nav className="absolute top-0 left-0 w-full px-6 py-4 flex justify-between items-center bg-transparent mt-8">
+      <nav 
+        className={`fixed top-0 left-0 w-full px-6 py-4 flex justify-between items-center transition-all duration-300 z-50 ${
+          isScrolled 
+            ? "bg-white shadow-lg" 
+            : "bg-transparent"
+        }`}
+      >
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <p className="text-white font-bold text-2xl">Daulatpur High School</p>
+          <p className={`font-bold text-2xl uppercase ${
+            isScrolled ? "text-green-300" : "text-green-300"
+          }`}>
+            Daulatpur High School
+          </p>
         </div>
 
         {/* Menu Links - Desktop */}
-        <ul className="hidden md:flex items-center gap-6 text-white">
-          <li className="hover:text-green-400 font-semibold cursor-pointer">Home</li>
-          <li className="hover:text-green-400 font-semibold cursor-pointer">About</li>
-          <li className="hover:text-green-400 font-semibold cursor-pointer">Teachers</li>
-          <li className="hover:text-green-400 font-semibold cursor-pointer">Contact</li>
+        <ul className="hidden md:flex items-center gap-6 uppercase">
+          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+            isScrolled ? "text-gray-700" : "text-white"
+          }`}>
+            <Link to='/'>Home</Link>
+          </li>
+          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+            isScrolled ? "text-gray-700" : "text-white"
+          }`}>
+            <Link to='/about'>About</Link>
+          </li>
+          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+            isScrolled ? "text-gray-700" : "text-white"
+          }`}>
+            <Link to='/teachers'>Teachers</Link>
+          </li>
+          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+            isScrolled ? "text-gray-700" : "text-white"
+          }`}>
+            <Link to='/contact'>Contact</Link>
+          </li>
+          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+            isScrolled ? "text-gray-700" : "text-white"
+          }`}>
+            <Link to='/gallery'>Gallery</Link>
+          </li>
         </ul>
 
-        {/* Right Side - Desktop */}
-        <div className="hidden md:flex items-center gap-4">
-          {/* Search Input */}
-          <div className="relative ">
-            <input
-              type="text"
-              placeholder="Search..."
-              className="pl-10 pr-4 py-2 rounded-full outline focus:outline-none focus:ring-2 focus:ring-green-400"
-            />
-            <Search className="w-5 h-5 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          </div>
-        </div>
 
         {/* Hamburger - Mobile */}
         <div className="md:hidden flex items-center">
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="text-white focus:outline-none transition-transform duration-300"
+            className={`focus:outline-none transition-transform duration-300 ${
+              isScrolled ? "text-gray-800" : "text-white"
+            }`}
           >
             {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
           </button>
         </div>
       </nav>
 
-        
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-20 left-0 w-full  flex flex-col items-center gap-4 py-4 text-white md:hidden transition-all duration-300">
-          <li className="list-none hover:text-green-400 cursor-pointer">Home</li>
-          <li className="list-none hover:text-green-400 cursor-pointer">About</li>
-          <li className="list-none hover:text-green-400 cursor-pointer">Teachers</li>
-          <li className="list-none hover:text-green-400 cursor-pointer">Contact</li>
-          
-          
+        <div className="fixed top-16 left-0 w-full bg-white shadow-lg flex flex-col items-center gap-4 py-4 md:hidden transition-all duration-300 z-40">
+          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
+            Home
+          </li>
+          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
+            About
+          </li>
+          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
+            Teachers
+          </li>
+          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
+            Contact
+          </li>
+          <li className="list-none hover:text-green-400 cursor-pointer text-gray-800 py-2">
+            Gallery
+          </li>
         </div>
       )}
-      
     </div>
   );
 }
