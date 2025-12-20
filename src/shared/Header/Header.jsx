@@ -19,7 +19,6 @@ function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // NavLink的active class函数
   const getNavLinkClass = (isActive) => {
     const baseClass = "font-semibold cursor-pointer transition-colors duration-300";
     const activeClass = "text-green-600";
