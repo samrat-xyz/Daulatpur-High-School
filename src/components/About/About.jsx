@@ -77,16 +77,11 @@ function About() {
               <motion.div className="w-24 h-1 bg-green-500 mb-8" variants={textVariants} />
               
               <motion.p className="text-gray-700 text-lg md:text-xl leading-relaxed mb-8" variants={textVariants}>
-                For over 50 years, Riverside Academy has been a cornerstone of
-                educational excellence in our community. We believe in nurturing not
-                just academic achievement, but the whole student—developing critical
-                thinkers, compassionate leaders, and lifelong learners.
+                ৫০ বছরেরও বেশি সময় ধরে, রিভারসাইড একাডেমি আমাদের সম্প্রদায়ের শিক্ষাগত উৎকর্ষতার ভিত্তিপ্রস্তর হয়ে দাঁড়িয়েছে। আমরা কেবল একাডেমিক কৃতিত্বকেই নয়, বরং সমগ্র শিক্ষার্থীকে লালন-পালনে বিশ্বাস করি - সমালোচনামূলক চিন্তাবিদ, সহানুভূতিশীল নেতা এবং আজীবন শিক্ষার্থী গড়ে তোলা।
               </motion.p>
               
               <motion.p className="text-gray-700 text-lg md:text-xl leading-relaxed mb-8" variants={textVariants}>
-                Our dedicated faculty, state-of-the-art facilities, and commitment to
-                innovation create an environment where every student can thrive and
-                reach their full potential.
+                আমাদের নিবেদিতপ্রাণ অনুষদ, অত্যাধুনিক সুযোগ-সুবিধা এবং উদ্ভাবনের প্রতি অঙ্গীকার এমন একটি পরিবেশ তৈরি করে যেখানে প্রতিটি শিক্ষার্থী উন্নতি করতে পারে এবং তাদের পূর্ণ সম্ভাবনায় পৌঁছাতে পারে।
               </motion.p>
               
               <motion.div 
@@ -141,14 +136,14 @@ function About() {
               />
               
               <motion.img
-                src="https://newportbuzz.s3.amazonaws.com/uploads/2020/09/Pell-School-Covid-case-e1600285766831.jpg"
+                src="https://i.ibb.co/7xTQBg4c/feb0a941-c282-4039-9abd-3a4082c2dc7d.jpg"
                 alt="Students studying in library"
                 className="w-full h-auto rounded-3xl object-cover shadow-2xl"
                 whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.3 }}
               />
               
-              <motion.div
+              {/* <motion.div
                 className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -165,7 +160,7 @@ function About() {
                     <p className="text-sm text-gray-600">Award-winning programs since 1973</p>
                   </div>
                 </div>
-              </motion.div>
+              </motion.div> */}
             </div>
           </motion.div>
         </motion.div>

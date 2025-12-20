@@ -40,7 +40,7 @@ function LocationMap() {
   };
 
   return (
-    <div className="relative overflow-hidden py-16 md:py-24 bg-gradient-to-b from-gray-50 to-white">
+    <div className="relative overflow-hidden py-16 md:py-24 bg-gradient-to-b from-gray-50 to-white my-8">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-0 left-0 w-64 h-64 bg-green-500 rounded-full mix-blend-multiply filter blur-3xl"></div>
@@ -210,39 +210,7 @@ function LocationMap() {
           </motion.div>
         </div>
 
-        {/* Transportation Tips */}
-        <motion.div
-          variants={itemVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mt-16 bg-gradient-to-r from-green-50 to-blue-50 rounded-3xl p-8 border border-green-100"
-        >
-          <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">How to Reach Us</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center p-4">
-              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🚌</span>
-              </div>
-              <h4 className="font-bold text-gray-900 mb-2">By Bus</h4>
-              <p className="text-gray-600">Take any Cumilla-bound bus and get down at Homna</p>
-            </div>
-            <div className="text-center p-4">
-              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🚗</span>
-              </div>
-              <h4 className="font-bold text-gray-900 mb-2">By Car</h4>
-              <p className="text-gray-600">30 minutes drive from Cumilla city center</p>
-            </div>
-            <div className="text-center p-4">
-              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🏍️</span>
-              </div>
-              <h4 className="font-bold text-gray-900 mb-2">Local Transport</h4>
-              <p className="text-gray-600">Auto-rickshaws available from Homna bus stand</p>
-            </div>
-          </div>
-        </motion.div>
+      
       </div>
     </div>
   );

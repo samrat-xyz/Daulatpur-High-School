@@ -2,14 +2,16 @@ import { createBrowserRouter } from "react-router";
 import RootLayout from "../layouts/RootLayout";
 import Home from "../home/Home";
 import Teachers from "../pages/Teachers/Teachers";
-import About from "../components/About/About";
 import Contact from "../pages/Contact/Contact";
 import Gallery from "../pages/Gallery/Gallery";
+import About from "../pages/About/About";
+import Error404 from "../components/Error404/Error404";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component:RootLayout,
+    errorElement:<Error404></Error404>,
     children:[
       {
         index:true,

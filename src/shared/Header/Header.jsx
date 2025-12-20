@@ -23,7 +23,7 @@ function Header() {
     <div className="relative w-full h-screen">
       {/* Banner Image */}
       <img
-        src="https://static.vecteezy.com/system/resources/previews/027/722/651/non_2x/illustration-school-lesson-teacher-in-class-with-students-stylized-banner-on-the-theme-of-education-back-to-school-generated-ai-photo.jpg"
+        src="https://i.ibb.co/20zv30CQ/41702f03-5fef-45ad-8cca-83608fb0095f.jpg"
         alt="Banner"
         className="w-full h-full object-cover"
       />
@@ -38,7 +38,7 @@ function Header() {
         {/* Logo */}
         <div className="flex items-center gap-2">
           <p className={`font-bold text-2xl uppercase ${
-            isScrolled ? "text-green-300" : "text-green-300"
+            isScrolled ? "text-green-600" : "text-green-600"
           }`}>
             Daulatpur High School
           </p>
@@ -46,27 +46,27 @@ function Header() {
 
         {/* Menu Links - Desktop */}
         <ul className="hidden md:flex items-center gap-6 uppercase">
-          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+          <li className={`hover:text-green-600 font-semibold  cursor-pointer ${
             isScrolled ? "text-gray-700" : "text-white"
           }`}>
             <Link to='/'>Home</Link>
           </li>
-          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+          <li className={`hover:text-green-600 font-semibold cursor-pointer ${
             isScrolled ? "text-gray-700" : "text-white"
           }`}>
             <Link to='/about'>About</Link>
           </li>
-          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+          <li className={`hover:text-green-600 font-semibold cursor-pointer ${
             isScrolled ? "text-gray-700" : "text-white"
           }`}>
             <Link to='/teachers'>Teachers</Link>
           </li>
-          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+          <li className={`hover:text-green-600 font-semibold cursor-pointer ${
             isScrolled ? "text-gray-700" : "text-white"
           }`}>
             <Link to='/contact'>Contact</Link>
           </li>
-          <li className={`hover:text-green-400 font-semibold cursor-pointer ${
+          <li className={`hover:text-green-600 font-semibold cursor-pointer ${
             isScrolled ? "text-gray-700" : "text-white"
           }`}>
             <Link to='/gallery'>Gallery</Link>

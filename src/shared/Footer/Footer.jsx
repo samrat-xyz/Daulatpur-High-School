@@ -1,12 +1,12 @@
 import React from "react";
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Facebook, 
-  Instagram, 
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Facebook,
+  Instagram,
   Youtube,
-  Heart
+  Heart,
 } from "lucide-react";
 
 function Footer() {
@@ -17,13 +17,13 @@ function Footer() {
     { name: "About", href: "#" },
     { name: "Teachers", href: "#" },
     { name: "Gallery", href: "#" },
-    { name: "Contact", href: "#" }
+    { name: "Contact", href: "#" },
   ];
 
   const socialLinks = [
     { icon: <Facebook className="w-5 h-5" />, href: "#", label: "Facebook" },
     { icon: <Instagram className="w-5 h-5" />, href: "#", label: "Instagram" },
-    { icon: <Youtube className="w-5 h-5" />, href: "#", label: "YouTube" }
+    { icon: <Youtube className="w-5 h-5" />, href: "#", label: "YouTube" },
   ];
 
   return (
@@ -33,16 +33,21 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* School Info */}
           <div>
-            <h3 className="text-2xl font-bold mb-4 text-green-400">Daulatpur High School</h3>
+            <h3 className="text-2xl font-bold mb-4 text-green-400">
+              Daulatpur High School
+            </h3>
             <p className="text-gray-300 mb-6">
-              Established in 1973, providing quality education in Daulatpur, Homna, Cumilla, Bangladesh.
+              Established in 1973, providing quality education in Daulatpur,
+              Homna, Cumilla, Bangladesh.
             </p>
-            
+
             {/* Contact Info */}
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <MapPin className="w-5 h-5 text-green-400" />
-                <span className="text-gray-300">Daulatpur, Homna, Cumilla, Bangladesh</span>
+                <span className="text-gray-300">
+                  Daulatpur, Homna, Cumilla, Bangladesh
+                </span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-green-400" />
@@ -61,7 +66,7 @@ function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <a 
+                  <a
                     href={link.href}
                     className="text-gray-300 hover:text-green-400 transition-colors duration-300"
                   >
@@ -74,7 +79,9 @@ function Footer() {
 
           {/* Social & Hours */}
           <div>
-            <h4 className="text-xl font-bold mb-6 text-white">Connect With Us</h4>
+            <h4 className="text-xl font-bold mb-6 text-white">
+              Connect With Us
+            </h4>
             <div className="flex gap-4 mb-6">
               {socialLinks.map((social, index) => (
                 <a
@@ -87,37 +94,39 @@ function Footer() {
                 </a>
               ))}
             </div>
-            
+
             <div className="bg-gray-800/50 p-4 rounded-lg">
               <h5 className="font-semibold mb-2">Office Hours</h5>
-              <p className="text-gray-300 text-sm">Sunday - Thursday: 8:00 AM - 4:00 PM</p>
-              <p className="text-gray-400 text-sm mt-1">Friday & Saturday: Closed</p>
+              <p className="text-gray-300 text-sm">
+                Sunday - Thursday: 9:00 AM - 4:00 PM
+              </p>
+              <p className="text-gray-400 text-sm mt-1">
+                Friday & Saturday: Closed
+              </p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Bottom Bar */}
-<div className="border-t border-gray-800 py-6">
-  <div className="container mx-auto px-4">
-    <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-      <div>
-        <p className="text-gray-400 text-center md:text-left mb-2">
-          © {currentYear} Daulatpur High School. All rights reserved.
-        </p>
-        
+      <div className="border-t border-gray-800 py-6">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+              <p className="text-gray-400 text-center md:text-left mb-2">
+                © {currentYear} Daulatpur High School. All rights reserved.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <p className="text-gray-500 text-sm text-center md:text-left">
+                Website by <span className="text-green-300">Md Samrat</span>{" "}
+                (SSC 2023) • Proud Alumni
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-      
-      <div className="flex items-center gap-4">
-       <p className="text-gray-500 text-sm text-center md:text-left">
-          Website by <span className="text-green-300">Md Samrat</span> (SSC 2023) • Proud Alumni
-        </p>
-        
-        
-      </div>
-    </div>
-  </div>
-</div>
     </footer>
   );
 }
