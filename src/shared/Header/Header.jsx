@@ -22,13 +22,13 @@ function Header() {
   const getNavLinkClass = (isActive) => {
     const baseClass = "font-semibold cursor-pointer transition-colors duration-300";
     const activeClass = "text-green-600";
-    const inactiveClass = isScrolled ? "text-gray-700 hover:text-green-600" : "text-white hover:text-green-400";
+    const inactiveClass = isScrolled ? "text-gray-700 hover:text-green-600" : "text-gray-700 hover:text-green-400";
     
     return `${baseClass} ${isActive ? activeClass : inactiveClass}`;
   };
 
   return (
-    <div className="relative w-full h-screen">
+    <div className="relative w-full h-[96vh]">
       {/* Banner Image */}
       <img
         src="https://i.ibb.co/20zv30CQ/41702f03-5fef-45ad-8cca-83608fb0095f.jpg"
@@ -37,9 +37,9 @@ function Header() {
       />
 
       <nav 
-        className={`fixed top-0 left-0 w-full px-6 py-4 flex justify-between items-center transition-all duration-300 z-50 ${
+        className={`fixed top-0 bg-white left-0 w-full px-6 py-4 flex justify-between items-center transition-all duration-300 z-50 ${
           isScrolled 
-            ? "bg-white shadow-lg" 
+            ? " shadow-lg" 
             : "bg-transparent"
         }`}
       >
@@ -105,7 +105,7 @@ function Header() {
               isScrolled ? "text-gray-800" : "text-white"
             }`}
           >
-            {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+            {isOpen ? <X className="w-8 h-8 text-gray-700" /> : <Menu className="w-8 h-8 text-gray-700" />}
           </button>
         </div>
       </nav>

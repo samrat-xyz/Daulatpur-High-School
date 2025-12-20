@@ -107,31 +107,6 @@ function TeachersUnderConstruction() {
         </div>
       </div>
 
-      {/* Floating Emojis */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        {[...Array(15)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute text-2xl"
-            initial={{
-              x: Math.random() * 100 + 'vw',
-              y: Math.random() * 100 + 'vh',
-              rotate: 0
-            }}
-            animate={{
-              y: [null, Math.random() * 100 + 'vh'],
-              rotate: [0, 360]
-            }}
-            transition={{
-              duration: Math.random() * 10 + 20,
-              repeat: Infinity,
-              ease: "linear"
-            }}
-          >
-            {i % 3 === 0 ? "📝" : i % 3 === 1 ? "✏️" : "📚"}
-          </motion.div>
-        ))}
-      </div>
     </div>
   );
 }
