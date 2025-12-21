@@ -74,7 +74,7 @@ function Gallery() {
       url: "https://i.ibb.co.com/4n2YksQN/405531ca-01b4-4ba5-bc61-990d967b5043.jpg",
       title: "Playground",
       category: "Sports",
-      featured: true,
+   
     },
     {
       id: 12,
