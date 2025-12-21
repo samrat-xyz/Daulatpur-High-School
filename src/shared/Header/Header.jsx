@@ -48,7 +48,7 @@ function Header() {
           <NavLink to="/" className={`font-bold text-2xl uppercase ${
             isScrolled ? "text-green-600" : "text-green-600"
           }`}>
-            Daulatpur High School
+            দৌলতপুর উচ্চ বিদ্যালয়
           </NavLink>
         </div>
 
