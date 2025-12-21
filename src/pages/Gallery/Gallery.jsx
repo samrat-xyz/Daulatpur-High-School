@@ -6,15 +6,7 @@ import {
   ChevronRight,
   Filter,
   Grid,
-  List,
-  Calendar,
-  MapPin,
-  Users,
-  BookOpen,
   Award,
-  Heart,
-  Download,
-  Share2,
   Maximize2,
 } from "lucide-react";
 
@@ -22,7 +14,6 @@ function Gallery() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [activeCategory, setActiveCategory] = useState("All");
-  const [viewMode, setViewMode] = useState("grid");
 
   const categories = [
     "All",
@@ -42,7 +33,6 @@ function Gallery() {
       category: "Campus",
       featured: true,
     },
-
     {
       id: 2,
       url: "https://i.ibb.co/mV0zbWVN/Whats-App-Image-2025-12-19-at-10-51-40-PM.jpg",
@@ -52,31 +42,27 @@ function Gallery() {
     {
       id: 4,
       url: "https://i.ibb.co/LX6Xb4RH/Whats-App-Image-2025-12-19-at-10-40-19-PM.jpg",
-      title:"বিদায় অনুষ্ঠান (Batch : 2023)",
+      title: "বিদায় অনুষ্ঠান (Batch : 2023)",
       category: "Students",
     },
     {
       id: 14,
       url: "https://i.ibb.co/dJ08JDVS/480359154-1176681827281585-6617999586303017166-n.jpg",
-      title:"Physical Training(PT)",
+      title: "Physical Training(PT)",
       category: "Campus",
     },
-   
-
     {
       id: 5,
       url: "https://i.ibb.co.com/mFtCQGVJ/483831341-9535362473220966-3601767704841636604-n.jpg",
       title: "Classroom",
       category: "Academics",
     },
-
     {
       id: 6,
       url: "https://i.ibb.co.com/N6XtcHxY/Whats-App-Image-2025-12-19-at-9-54-36-PM.jpg",
       title: "Sports Day",
       category: "Sports",
     },
-
     {
       id: 10,
       url: "https://scontent.fdac147-1.fna.fbcdn.net/v/t39.30808-6/490349080_1823815211793117_5629537394637757430_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHc2GqgxE2w6-xCZM913joPD2zZJz7MXqMPbNknPsxeo5uD6iQ3X2XyQ2B18TYSw4ynmPMM7Kk-oeqa3rEn3Slx&_nc_ohc=opugPOIFbw0Q7kNvwGHQkrZ&_nc_oc=AdmhwKMGeectb53273nSrJuQfoeg4SkgKsXUxAFkQNkUd8oazIYq4vWJTVdkQQ0BFxg&_nc_zt=23&_nc_ht=scontent.fdac147-1.fna&_nc_gid=FODIz_yNSsznQyhXgfJgeg&oh=00_Afn4exw12RpLufiyLoZCPe0-f-jJy5yozqP-BEJrIWMqJg&oe=694B5F6E",
@@ -103,16 +89,16 @@ function Gallery() {
       category: "Events",
     },
     {
-      id:15,
-      url:"https://i.ibb.co/C3dW76kS/Whats-App-Image-2025-12-20-at-6-23-28-PM.jpg",
-      title:"পহেলা বৈশাখ",
-      category:"Cultural"
+      id: 15,
+      url: "https://i.ibb.co/C3dW76kS/Whats-App-Image-2025-12-20-at-6-23-28-PM.jpg",
+      title: "পহেলা বৈশাখ",
+      category: "Cultural"
     },
     {
-      id:16,
-      url:"https://i.ibb.co/nqmF7D5t/Whats-App-Image-2025-12-20-at-6-23-29-PM.jpg",
-      title:"পহেলা বৈশাখ",
-      category:"Cultural"
+      id: 16,
+      url: "https://i.ibb.co/nqmF7D5t/Whats-App-Image-2025-12-20-at-6-23-29-PM.jpg",
+      title: "পহেলা বৈশাখ",
+      category: "Cultural"
     }
   ];
 
@@ -180,43 +166,21 @@ function Gallery() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
-              {/* View Mode Toggle */}
-              <div className="flex items-center gap-2 bg-gray-100 p-1 rounded-xl">
+            {/* Category Filter */}
+            <div className="flex flex-wrap gap-2">
+              {categories.map((category) => (
                 <button
-                  onClick={() => setViewMode("grid")}
-                  className={`p-2 rounded-lg ${
-                    viewMode === "grid" ? "bg-white shadow" : ""
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                  className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${
+                    activeCategory === category
+                      ? "bg-gradient-to-r from-green-600 to-emerald-600 text-white shadow-lg"
+                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   }`}
                 >
-                  <Grid className="w-5 h-5" />
+                  {category}
                 </button>
-                <button
-                  onClick={() => setViewMode("list")}
-                  className={`p-2 rounded-lg ${
-                    viewMode === "list" ? "bg-white shadow" : ""
-                  }`}
-                >
-                  <List className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Category Filter */}
-              <div className="flex flex-wrap gap-2">
-                {categories.map((category) => (
-                  <button
-                    key={category}
-                    onClick={() => setActiveCategory(category)}
-                    className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${
-                      activeCategory === category
-                        ? "bg-gradient-to-r from-green-600 to-emerald-600 text-white shadow-lg"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
+              ))}
             </div>
           </div>
 
@@ -257,9 +221,6 @@ function Gallery() {
                             <h4 className="font-bold text-lg mb-1">
                               {image.title}
                             </h4>
-                            <p className="text-sm text-gray-200">
-                              {image.description}
-                            </p>
                           </div>
                         </div>
                         <div className="absolute top-4 left-4">
@@ -275,13 +236,7 @@ function Gallery() {
           )}
 
           {/* Main Gallery Grid */}
-          <div
-            className={
-              viewMode === "grid"
-                ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-                : "space-y-6"
-            }
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredImages.map((image, index) => (
               <motion.div
                 key={image.id}
@@ -289,82 +244,40 @@ function Gallery() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
-                className={`group ${
-                  viewMode === "grid"
-                    ? "relative overflow-hidden rounded-2xl bg-white shadow-lg border border-gray-200 cursor-pointer"
-                    : "flex items-center gap-6 bg-white rounded-2xl p-4 shadow-lg border border-gray-200 cursor-pointer hover:shadow-xl transition-all duration-300"
-                }`}
+                className="group relative overflow-hidden rounded-2xl bg-white shadow-lg border border-gray-200 cursor-pointer"
                 onClick={() => openLightbox(image, index)}
               >
-                {viewMode === "grid" ? (
-                  <>
-                    <div className="relative aspect-square overflow-hidden">
-                      <img
-                        src={image.url}
-                        alt={image.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div className="absolute bottom-4 left-4 right-4 text-white">
-                          <h4 className="font-bold mb-1">{image.title}</h4>
-                          <p className="text-xs text-gray-200 line-clamp-2">
-                            {image.description}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="absolute top-4 left-4">
-                        <span className="px-2 py-1 bg-green-600 text-white text-xs font-semibold rounded-full">
-                          {image.category}
-                        </span>
-                      </div>
+                <div className="relative aspect-square overflow-hidden">
+                  <img
+                    src={image.url}
+                    alt={image.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute bottom-4 left-4 right-4 text-white">
+                      <h4 className="font-bold mb-1">{image.title}</h4>
                     </div>
-                    <div className="p-4">
-                      <h4 className="font-bold text-gray-900 mb-1">
-                        {image.title}
-                      </h4>
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-gray-500">
-                          {image.category}
-                        </span>
-                        {/* <div className="flex items-center gap-2 text-gray-500 text-sm">
-                          <Calendar className="w-3 h-3" />
-                          {new Date(image.date).toLocaleDateString()}
-                        </div> */}
-                      </div>
+                  </div>
+                  <div className="absolute top-4 left-4">
+                    <span className="px-2 py-1 bg-green-600 text-white text-xs font-semibold rounded-full">
+                      {image.category}
+                    </span>
+                  </div>
+                </div>
+                <div className="p-4">
+                  <h4 className="font-bold text-gray-900 mb-1">
+                    {image.title}
+                  </h4>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-500">
+                      {image.category}
+                    </span>
+                    <div className="flex items-center gap-1 text-gray-500 text-sm">
+                      <Maximize2 className="w-3 h-3" />
+                      <span>View</span>
                     </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="relative w-32 h-32 flex-shrink-0 overflow-hidden rounded-xl">
-                      <img
-                        src={image.url}
-                        alt={image.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <h4 className="font-bold text-gray-900 text-lg">
-                          {image.title}
-                        </h4>
-                        <span className="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">
-                          {image.category}
-                        </span>
-                      </div>
-                      <p className="text-gray-600 mb-3">{image.description}</p>
-                      <div className="flex items-center gap-4 text-sm text-gray-500">
-                        {/* <div className="flex items-center gap-1">
-                          <Calendar className="w-4 h-4" />
-                          {new Date(image.date).toLocaleDateString()}
-                        </div> */}
-                        <div className="flex items-center gap-2">
-                          <Maximize2 className="w-4 h-4" />
-                          <span>Click to view</span>
-                        </div>
-                      </div>
-                    </div>
-                  </>
-                )}
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -440,17 +353,10 @@ function Gallery() {
                       <h3 className="text-2xl font-bold text-white mb-2">
                         {selectedImage.title}
                       </h3>
-                      <p className="text-gray-200">
-                        {selectedImage.description}
-                      </p>
                       <div className="flex items-center gap-4 mt-4">
                         <span className="px-3 py-1 bg-green-600 text-white text-sm font-semibold rounded-full">
                           {selectedImage.category}
                         </span>
-                        {/* <div className="flex items-center gap-2 text-gray-300">
-                          <Calendar className="w-4 h-4" />
-                          {new Date(selectedImage.date).toLocaleDateString()}
-                        </div> */}
                       </div>
                     </div>
 

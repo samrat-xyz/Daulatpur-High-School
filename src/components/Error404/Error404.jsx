@@ -42,7 +42,7 @@ function Error404() {
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3">
               
-              <span className="text-white font-bold text-xl">Daulatpur High School</span>
+              <span className="text-white font-bold text-xl">দৌলতপুর উচ্চ বিদ্যালয়</span>
             </Link>
           </div>
         </div>
