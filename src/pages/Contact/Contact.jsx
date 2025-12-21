@@ -23,7 +23,6 @@ function Contact() {
         "Daulatpur, Homna",
         "Cumilla, Bangladesh",
       ],
-      description: "Located near Homna Bazaar",
       color: "from-blue-500 to-cyan-400",
     },
     {
@@ -52,16 +51,16 @@ function Contact() {
       value: "1973",
       description: "Over 50 years of educational excellence",
     },
-    {
-      title: "Students",
-      value: "2000+",
-      description: "Active student population",
-    },
-    {
-      title: "Teaching Staff",
-      value: "20+",
-      description: "Qualified and experienced educators",
-    },
+    // {
+    //   title: "Students",
+    //   value: "2000+",
+    //   description: "Active student population",
+    // },
+    // {
+    //   title: "Teaching Staff",
+    //   value: "20+",
+    //   description: "Qualified and experienced educators",
+    // },
     {
       title: "Academic Year",
       value: "Jan - Dec",
@@ -99,7 +98,7 @@ function Contact() {
       {/* School Statistics */}
       <div className="py-12 bg-white">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {schoolInfo.map((info, index) => (
               <motion.div
                 key={index}
@@ -107,7 +106,7 @@ function Contact() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 text-center border border-green-100"
+                className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 text-center border border-green-100 "
               >
                 <div className="text-3xl md:text-4xl font-bold text-green-600 mb-2">
                   {info.value}
