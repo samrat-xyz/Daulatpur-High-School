@@ -166,7 +166,7 @@ function LocationMap() {
                       <p className="text-gray-700 flex items-center gap-2">
                         <Phone className="w-4 h-4" /> {schoolLocation.phone}
                       </p>
-                      <p className="text-gray-700 flex items-center gap-2 text-xs">
+                      <p className="text-gray-700 flex items-center gap-2 text-[12px]">
                         <Mail className="w-4 h-4" /> {schoolLocation.email}
                       </p>
                       <p className="text-gray-700 flex items-center gap-2 text-sm">
