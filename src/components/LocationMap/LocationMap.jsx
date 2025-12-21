@@ -12,7 +12,7 @@ function LocationMap() {
     googleMapsLink: "https://maps.google.com/?q=Daulatpur+High+School+Homna+Cumilla+Bangladesh",
     phone: "+880 1234-567890",
     email: "daulatpurhighschool95@gmail.com",
-    website: "www.daulatpurhigh.edu.bd",
+    website: "https://daulatpur-high-school.netlify.app",
     hours: "Sunday-Thursday: 9:00 AM - 4:00 PM"
   };
 
