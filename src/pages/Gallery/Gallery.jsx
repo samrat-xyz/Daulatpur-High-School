@@ -317,22 +317,10 @@ function Gallery() {
                 onClick={closeLightbox}
                 className="absolute -top-12 right-0 text-white hover:text-gray-300 transition-colors duration-300 z-10"
               >
-                <X className="w-8 h-8" />
+                <X className="w-8 h-8 cursor-pointer" />
               </button>
 
-              {/* Navigation Buttons */}
-              <button
-                onClick={() => navigateLightbox("prev")}
-                className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-white/10 backdrop-blur-sm rounded-full hover:bg-white/20 transition-all duration-300"
-              >
-                <ChevronLeft className="w-6 h-6 text-white" />
-              </button>
-              <button
-                onClick={() => navigateLightbox("next")}
-                className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-white/10 backdrop-blur-sm rounded-full hover:bg-white/20 transition-all duration-300"
-              >
-                <ChevronRight className="w-6 h-6 text-white" />
-              </button>
+              
 
               {/* Lightbox Content */}
               <div className="relative">
@@ -346,32 +334,7 @@ function Gallery() {
                   className="w-full h-auto max-h-[70vh] object-contain rounded-lg"
                 />
 
-                {/* Image Info */}
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-6">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="md:col-span-2">
-                      <h3 className="text-2xl font-bold text-white mb-2">
-                        {selectedImage.title}
-                      </h3>
-                      <div className="flex items-center gap-4 mt-4">
-                        <span className="px-3 py-1 bg-green-600 text-white text-sm font-semibold rounded-full">
-                          {selectedImage.category}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-end gap-3">
-                      <div className="text-white text-center">
-                        <div className="text-2xl font-bold mb-1">
-                          {lightboxIndex + 1}
-                        </div>
-                        <div className="text-gray-300 text-sm">
-                          of {filteredImages.length}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                
               </div>
             </div>
           </motion.div>
