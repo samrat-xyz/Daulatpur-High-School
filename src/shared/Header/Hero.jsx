@@ -15,7 +15,7 @@ function Hero() {
         className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center text-white animate-bounce
 "
       >
-        <span className="mb-2 text-sm tracking-wide opacity-80 text-black font-bold">
+        <span className="mb-2 text-md tracking-wide opacity-80 text-black font-bold">
           Scroll Down
         </span>
 

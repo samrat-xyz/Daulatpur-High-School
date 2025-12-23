@@ -3,10 +3,7 @@ import {
   User,
   Settings,
   LogOut,
-  Home,
-  Users,
-  Phone,
-  Images,
+ 
 } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../../context/AuthContext.";
@@ -70,23 +67,9 @@ function Navbar() {
               aria-label="Toggle menu"
             >
               {isMenuOpen ? (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-6 h-6"
-                  fill="currentColor"
-                  viewBox="0 0 512 512"
-                >
-                  <polygon points="400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49" />
-                </svg>
+               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
               ) : (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-6 h-6"
-                  fill="currentColor"
-                  viewBox="0 0 512 512"
-                >
-                  <path d="M64,384H448V341.33H64Zm0-106.67H448V234.67H64ZM64,128v42.67H448V128Z" />
-                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-text-align-end-icon lucide-text-align-end"><path d="M21 5H3"/><path d="M21 12H9"/><path d="M21 19H7"/></svg>
               )}
             </button>
           </div>
@@ -176,7 +159,7 @@ function Navbar() {
                     <NavLink to="/profile" className="flex items-center gap-2">
                       <User className="w-4 h-4" />
                       Profile
-                      <span className="badge badge-success badge-xs">New</span>
+                      
                     </NavLink>
                   </li>
                   <li>
