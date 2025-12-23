@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { AuthContext } from "./AuthContext";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -12,6 +11,7 @@ import {
 } from "firebase/auth";
 import { getAuth } from "firebase/auth";
 import { app } from "../firebase/firebase.config";
+import { AuthContext } from "./AuthContext.";
 
 const googleProvider = new GoogleAuthProvider();
 
