@@ -10,7 +10,7 @@ function TeachersUnderConstruction() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white flex flex-col">
       {/* Simple Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 py-6">
+      <div className="bg-green-700 py-6">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-center gap-3">
             <span className="text-2xl">👨‍🏫</span>
@@ -41,14 +41,14 @@ function TeachersUnderConstruction() {
               }}
               className="mb-8"
             >
-              <div className="w-32 h-32 mx-auto bg-gradient-to-br from-blue-500 to-indigo-600 rounded-3xl flex items-center justify-center shadow-xl">
+              <div className="w-32 h-32 mx-auto bg-green-700 rounded-3xl flex items-center justify-center shadow-xl">
                 <span className="text-6xl">📚</span>
               </div>
             </motion.div>
 
             {/* Funny Title */}
             <h1 className="text-4xl font-bold text-gray-900 mb-6">
-              <span className="text-blue-600">শিক্ষকদের পৃষ্ঠা</span>
+              <span className="text-primary">শিক্ষকদের পৃষ্ঠা</span>
               <br />
               <span className="text-2xl text-yellow-600">এখনো তৈরি হচ্ছে! 🚧</span>
             </h1>
@@ -68,7 +68,7 @@ function TeachersUnderConstruction() {
             <div className="space-y-4">
               <Link
                 to="/"
-                className="inline-flex items-center justify-center gap-2 w-full max-w-xs mx-auto px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 w-full max-w-xs mx-auto px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300"
               >
                 <span>🏠 হোমপেজে ফিরে যান</span>
               </Link>
