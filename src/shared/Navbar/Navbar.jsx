@@ -107,7 +107,7 @@ function Navbar() {
           {/* Login/Signup buttons when logged out */}
           {!user ? (
             <div className="flex items-center gap-2">
-              <Link to=''><button
+              <Link to='/login'><button
                 onClick={handleLogin}
                 className="btn btn-outline btn-primary btn-md"
               >

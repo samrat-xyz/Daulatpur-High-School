@@ -40,7 +40,10 @@ export const router = createBrowserRouter([
         path:'/signup',
         Component:SignUp
       },
-      
+      {
+        path:'/login',
+        Component:Login
+      }
     ],
   },
 ]);
